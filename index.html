@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignVox</title>
+<meta name="theme-color" content="#0d4a3c">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="home" class="home">
+  <a class="door door-text" href="#text">
+    <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 18h44M30 18v46M20 64h20"/><path d="M66 41h40M92 27l14 14-14 14"/></svg>
+    <span>Text to Sign</span>
+  </a>
+  <a class="door door-match" href="#match">
+    <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="14" width="46" height="52" rx="6"/><rect x="68" y="14" width="46" height="52" rx="6"/><path d="M18 41l8 8 15-17M80 41l8 8 15-17"/></svg>
+    <span>Match Signs</span>
+  </a>
+</main>
+
+<main id="text" class="page" hidden>
+  <header><a class="back" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Text to Sign</h1></header>
+  <form id="textForm">
+    <input id="textInput" type="text" aria-label="Text" placeholder="Hello, how are you" maxlength="200" autocomplete="off">
+    <button type="button" id="micBtn" class="btn quiet" hidden>Speak</button>
+    <button class="btn" id="playBtn">Show sign</button>
+  </form>
+  <div class="stage"><canvas id="stage" width="960" height="720"></canvas></div>
+  <p id="textNote" class="note" role="status"></p>
+  <button id="downloadBtn" class="btn wide" disabled>Download video</button>
+</main>
+
+<main id="match" class="page" hidden>
+  <header><a class="back" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Match Signs</h1></header>
+  <div class="pair">
+    <section>
+      <h2>Live video</h2>
+      <div class="frame"><video id="live" class="flip" playsinline muted></video><b id="count" aria-live="assertive"></b><i id="recDot" hidden></i></div>
+      <button id="recBtn" class="btn">Record</button>
+    </section>
+    <section>
+      <h2>Uploaded video</h2>
+      <div class="frame" id="drop"><video id="up" playsinline muted loop></video></div>
+      <button id="upBtn" class="btn">Upload video</button>
+      <input id="upFile" type="file" accept="video/*" hidden>
+    </section>
+  </div>
+  <button id="cmpBtn" class="btn wide" disabled>Compare</button>
+  <div id="result" class="result" role="status" hidden><strong id="verdict"></strong><span id="score"></span><button id="sayBtn" class="btn quiet" hidden>Speak</button></div>
+  <p id="matchNote" class="note" role="status"></p>
+</main>
+</body>
+</html>
